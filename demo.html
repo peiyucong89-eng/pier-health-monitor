@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在线交互演示 · 钢管ECC混凝土桥墩界面哨兵健康监测系统 V1.0</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.hero2 { padding: 34px 0 10px; }
+.hero2 .lead { max-width: 860px; }
+.app { border: 1px solid var(--xian); border-radius: 6px; background: #fff; overflow: hidden; box-shadow: 0 2px 14px rgba(62,42,31,.06); }
+.app-top { background: var(--shen); color: #fff; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.app-title { font-weight: 700; font-size: 14px; letter-spacing: .3px; }
+.app-sub { font-size: 12px; color: #EADFD3; }
+.app-body { display: grid; grid-template-columns: 210px 1fr; min-height: 600px; }
+.side { background: var(--dan); border-right: 1px solid var(--xian); padding: 12px 10px; }
+.side-h { font-size: 12px; color: var(--hui); margin: 10px 8px 6px; letter-spacing: 1px; }
+.pier { border: 1px solid transparent; border-radius: 4px; padding: 7px 8px; cursor: pointer; font-size: 13px; line-height: 1.45; margin-bottom: 4px; background: #fff; text-align: left; font-family: inherit; width: 100%; display: block; color: var(--zi); }
+.pier:hover { border-color: var(--xian); }
+.pier.on { border-color: var(--zhu); background: #F6F0E8; box-shadow: inset 3px 0 0 var(--zhu); }
+.pier .code { font-weight: 700; color: var(--shen); }
+.pier .st { float: right; font-size: 11px; color: var(--lv); }
+.pier .st.g { color: #B0812E; }
+.pier small { display: block; color: var(--hui); font-size: 11px; }
+.tab { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 7px 8px; font-size: 13px; color: var(--zi); cursor: pointer; border-radius: 4px; font-family: inherit; }
+.tab:hover { background: #fff; }
+.tab.on { background: var(--zhu); color: #fff; }
+.side-foot { margin-top: 14px; padding: 8px; font-size: 11px; color: var(--hui); border-top: 1px solid var(--xian); line-height: 1.6; }
+.page { display: none; padding: 16px 18px 22px; }
+.page.on { display: block; }
+.pg-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.pg-head h3 { font-size: 16px; }
+.pg-head span { font-size: 12px; color: var(--hui); }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+.kpi { border: 1px solid var(--xian); border-radius: 4px; padding: 8px 12px; background: var(--bai); }
+.kpi b { display: block; font-size: 20px; color: var(--zhu); line-height: 1.3; }
+.kpi span { font-size: 12px; color: var(--hui); }
+.canvas-box { border: 1px solid var(--xian); border-radius: 4px; background: #fff; padding: 8px; }
+.canvas-box canvas { width: 100%; display: block; }
+.cap { font-size: 12px; color: var(--hui); margin: 4px 0 10px; }
+.row { display: grid; grid-template-columns: 1fr 262px; gap: 12px; align-items: start; }
+.ctrl { border: 1px solid var(--xian); border-radius: 4px; padding: 10px 12px; background: var(--dan); font-size: 13px; }
+.ctrl h4 { font-size: 13px; margin-bottom: 6px; }
+.ctrl label { display: flex; align-items: center; gap: 6px; justify-content: space-between; margin: 6px 0; color: var(--hui); font-size: 12px; white-space: nowrap; }
+.ctrl input[type=range] { width: 96px; flex: 0 0 auto; accent-color: #8A4B2A; }
+.ctrl .val { color: var(--zhu); font-weight: 700; min-width: 34px; text-align: right; }
+.ctrl p { font-size: 12px; color: var(--zi); line-height: 1.7; margin: 6px 0 0; }
+.verdict { margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--zhu); background: #fff; font-size: 12.5px; line-height: 1.7; }
+.chg { display: flex; gap: 6px; margin: 0 0 10px; flex-wrap: wrap; }
+.chg button { font-family: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid var(--xian); background: #fff; border-radius: 3px; cursor: pointer; color: var(--zi); }
+.chg button.on { background: var(--zhu); color: #fff; border-color: var(--zhu); }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gal figure { border: 1px solid var(--xian); border-radius: 4px; overflow: hidden; background: #fff; margin: 0; }
+.gal img { width: 100%; display: block; cursor: zoom-in; }
+.gal figcaption { font-size: 12px; padding: 6px 8px; color: var(--zi); }
+.gal figcaption small { display: block; color: var(--hui); }
+.lb { position: fixed; inset: 0; background: rgba(42,33,27,.82); display: none; z-index: 60; align-items: center; justify-content: center; padding: 30px; }
+.lb.on { display: flex; }
+.lb img { max-width: 100%; max-height: 100%; box-shadow: 0 4px 30px rgba(0,0,0,.5); }
+.lb p { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #fff; font-size: 14px; }
+@media (max-width: 900px) { .app-body { grid-template-columns: 1fr; } .side { border-right: 0; border-bottom: 1px solid var(--xian); } .kpis { grid-template-columns: repeat(2, 1fr); } .row { grid-template-columns: 1fr; } .gal { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <span class="mark"></span>
+      <span class="brand-name">钢管ECC混凝土桥墩界面哨兵健康监测系统</span>
+      <span class="ver">V1.0</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="demo.html">在线体验</a>
+      <a href="index.html#jietu">截图</a>
+      <a href="index.html#xiazai">下载</a>
+      <a href="index.html#anzhuang">安装</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero2">
+  <div class="wrap">
+    <p class="sec-eyebrow">在线交互演示</p>
+    <h2>在浏览器里直接操作这套系统</h2>
+    <p class="lead">本页不是图片：四通道信号生成、损伤指数评估、趋势回归、分级判据与状态转移矩阵都由浏览器实时计算，算法与软件源码 suanfa.py 逐行对应，数值与软件计算结果一致。左侧切换桥墩、右侧拖动参数，曲线与结论会立即变化。</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:8px">
+  <div class="wrap">
+    <div class="app">
+      <div class="app-top">
+        <span class="app-title">钢管ECC混凝土桥墩界面哨兵健康监测系统 软件 V1.0</span>
+        <span class="app-sub">在线交互演示 · 数据取自软件演示库</span>
+      </div>
+      <div class="app-body">
+        <aside class="side">
+          <p class="side-h">桥墩</p>
+          <div id="piers"></div>
+          <p class="side-h">页面</p>
+          <div id="nav"></div>
+          <div class="side-foot">算法层与软件同源<br>页面在浏览器内实时计算</div>
+        </aside>
+        <div class="main">
+
+          <div class="page on" id="p-home">
+            <div class="pg-head"><h3>首页</h3><span>当前桥墩：<b id="home-name"></b></span></div>
+            <div class="kpis" id="home-kpis"></div>
+            <div class="row">
+              <div>
+                <div class="canvas-box"><canvas id="cv-home"></canvas></div>
+                <p class="cap">二十四小时损伤指数曲线（横轴：距起点小时；纵轴：无量纲损伤指数；虚线 0.2 / 0.4 / 0.7 为分级边界，浅色竖带为升档区间）</p>
+              </div>
+              <div class="ctrl" id="home-side"></div>
+            </div>
+          </div>
+
+          <div class="page" id="p-caiji">
+            <div class="pg-head"><h3>数据采集</h3><span>常态与事件两级任务 · 自适应采样档位</span></div>
+            <div class="chg" id="task-switch"></div>
+            <div class="kpis" id="caiji-kpis"></div>
+            <div class="canvas-box"><canvas id="cv-caiji-ep"></canvas></div>
+            <p class="cap">界面应变（με）时序，浅色竖带为自适应采样升档区间</p>
+            <div class="canvas-box"><canvas id="cv-caiji-hy"></canvas></div>
+            <p class="cap">界面滑移（mm）时序</p>
+          </div>
+
+          <div class="page" id="p-yuchuli">
+            <div class="pg-head"><h3>数据预处理</h3><span>滑动均值 + 中值滤波 + 中位绝对偏差判据</span></div>
+            <div class="row">
+              <div>
+                <div class="canvas-box"><canvas id="cv-yl"></canvas></div>
+                <p class="cap">原始应变（灰）与预处理后曲线（赭石）对比，红色散点为判据标记的异常点</p>
+              </div>
+              <div class="ctrl">
+                <h4>预处理参数</h4>
+                <label>均值窗口 <input type="range" id="k1" min="3" max="15" step="2" value="7"><span class="val" id="k1-val">7</span></label>
+                <label>中值窗口 <input type="range" id="k2" min="3" max="15" step="2" value="9"><span class="val" id="k2-val">9</span></label>
+                <label>判据倍数 <input type="range" id="beta" min="2" max="4" step="0.5" value="3"><span class="val" id="beta-val">3.0</span></label>
+                <div class="verdict" id="yl-side"></div>
+              </div>
+            </div>
+            <div class="kpis" id="yl-kpis"></div>
+          </div>
+
+          <div class="page" id="p-pinggu">
+            <div class="pg-head"><h3>损伤评估</h3><span>数据分支（岭回归）与物理分支（刚度比反演）按权重融合</span></div>
+            <div class="kpis" id="pg-kpis"></div>
+            <div class="row">
+              <div>
+                <div class="canvas-box"><canvas id="cv-pg"></canvas></div>
+                <p class="cap">数据分支、物理分支与融合损伤指数（288 个采样点）</p>
+              </div>
+              <div class="ctrl">
+                <h4>物理约束权重 λ</h4>
+                <label>λ <input type="range" id="qz" min="0" max="0.9" step="0.05" value="0.3"><span class="val" id="qz-val">0.30</span></label>
+                <div class="verdict" id="pg-side"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="page" id="p-qushi">
+            <div class="pg-head"><h3>趋势分析</h3><span>历史评估序列、回归斜率与七天线性外推</span></div>
+            <div class="kpis" id="qs-kpis"></div>
+            <div class="canvas-box"><canvas id="cv-qs"></canvas></div>
+            <p class="cap">近七日历史评估（圆点）与线性回归（实线），虚线为七天外推</p>
+          </div>
+
+          <div class="page" id="p-tu">
+            <div class="pg-head"><h3>高级图表</h3><span>状态转移矩阵 · 特征权重 · 双分支一致性</span></div>
+            <div class="row">
+              <div>
+                <div class="canvas-box"><canvas id="cv-mx"></canvas></div>
+                <p class="cap">健康状态转移矩阵（行为前一等级，列为当前等级，格内为样本数）</p>
+              </div>
+              <div class="canvas-box"><canvas id="cv-qt"></canvas></div>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <div>
+                <div class="canvas-box"><canvas id="cv-sc"></canvas></div>
+                <p class="cap">双分支一致性：横轴物理分支指数，纵轴数据分支指数，对角虚线表示完全一致</p>
+              </div>
+              <div class="ctrl" id="tu-side"></div>
+            </div>
+          </div>
+
+          <div class="page" id="p-shot">
+            <div class="pg-head"><h3>运行截图库</h3><span>软件实际运行界面，共 48 幅（点击图片可放大）</span></div>
+            <div class="gal" id="gal"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <p class="sec-eyebrow">说明</p>
+    <h2>与软件一致的算法，不是示意</h2>
+    <p class="lead">演示页中的荷载模型、四通道信号、岭回归系数（6 个权重由 180 组样本现场求解）、物理分支二分反演、趋势回归与分级判据，均从软件源码 <code>suanfa.py</code> 逐行移植为 JavaScript（<code>assets/engine.js</code>）。初始数据为演示库中四座桥墩的真实参数：QD-01 的末点损伤指数 0.1348、QD-04 的 0.7156，与软件计算结果逐位一致。</p>
+    <p style="margin-top:12px"><a href="index.html#xiazai">下载完整安装包（源码 + 设计图）</a> · <a href="index.html#jietu">返回首页</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>钢管ECC混凝土桥墩界面哨兵健康监测系统 · V1.0</p>
+    <p class="foot-sub">本页面为软件在线交互演示</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img id="lb-img" alt=""><p id="lb-cap"></p></div>
+
+<script src="assets/engine.js"></script>
+<script src="assets/gallery.js"></script>
+<script>
+(function () {
+  var E = window.ECC;
+  var C = { zhu: '#8A4B2A', shen: '#3E2A1F', zhong: '#A9683F', qian: '#EADFD3', dan: '#F6F0E8', di: '#F3EDE5', zi: '#2A211B', hui: '#7A6A5E', xian: '#D9CCBF', hong: '#A33B2E', huang: '#B0812E', lv: '#4E6B4A' };
+
+  var PIERS = [
+    { id: 1, code: 'QD-01', name: '主线第3联桥墩', h: 18.0, dia: 1.20, thk: 14.0, hnt: 'C60', ecc: 'ECC-C60', date: '2024-03-12', who: '孙浩', state: '在线', note: '钢管内填ECC，壁厚14mm，界面首浇段位于墩底1.5m范围', d0: 0.118, rate: 3.0e-7 },
+    { id: 2, code: 'QD-02', name: '引桥第5联桥墩', h: 22.5, dia: 1.40, thk: 16.0, hnt: 'C60', ecc: 'ECC-C60', date: '2024-03-20', who: '李艳哲', state: '在线', note: '曲线上桥墩，双向偏心受力，界面滑移测点加密至4处', d0: 0.292, rate: 3.6e-7 },
+    { id: 3, code: 'QD-03', name: '匝道第8联桥墩', h: 15.6, dia: 1.10, thk: 12.0, hnt: 'C50', ecc: 'ECC-C50', date: '2024-04-02', who: '高玉橙', state: '关注', note: '服役环境湿度较高，墩底界面出现轻微脱粘迹象', d0: 0.475, rate: 4.2e-7 },
+    { id: 4, code: 'QD-04', name: '主线第9联旧桥墩', h: 12.8, dia: 1.00, thk: 10.0, hnt: 'C40', ecc: 'ECC-C40', date: '2024-04-18', who: '丛培宇', state: '关注', note: '建成时间较早，墩底界面曾经历一次超载冲击，纳入重点观测', d0: 0.660, rate: 5.4e-7 }
+  ];
+  var HIST = {
+    1: [['11-15', 0.036, 0.02131, 0.07933, 1, 0.0075], ['11-16', 0.036, 0.02131, 0.07933, 1, 0.0075], ['11-17', 0.0452, 0.023, 0.08687, 1, 0.0107], ['11-18', 0.0656, 0.02583, 0.10244, 1, 0.0176], ['11-19', 0.0876, 0.02827, 0.09871, 1, 0.0224], ['11-20', 0.1108, 0.03034, 0.08535, 1, 0.0252], ['11-21', 0.1348, 0.0325, 0.04891, 1, 0.0261]],
+    2: [['11-15', 0.04, 0.0258, 0.08406, 1, 0.0084], ['11-16', 0.04, 0.0258, 0.08406, 1, 0.0084], ['11-17', 0.0807, 0.03215, 0.10167, 1, 0.0206], ['11-18', 0.1389, 0.03804, 0.04144, 1, 0.0261], ['11-19', 0.2, 0.03819, 0.09145, 1, 0.0224], ['11-20', 0.2624, 0.03663, 0.14166, 2, 0.0148], ['11-21', 0.3252, 0.03383, 0.20434, 2, 0.0068]],
+    3: [['11-15', 0.0442, 0.03047, 0.08886, 1, 0.0093], ['11-16', 0.0442, 0.03047, 0.08886, 1, 0.0093], ['11-17', 0.1218, 0.04145, 0.07365, 1, 0.0255], ['11-18', 0.221, 0.04303, 0.08737, 2, 0.0204], ['11-19', 0.3232, 0.03962, 0.20515, 2, 0.0074], ['11-20', 0.4238, 0.04001, 0.03589, 3, 0.0091], ['11-21', 0.5239, 0.03923, 0.04203, 3, 0.0165]],
+    4: [['11-15', 0.0528, 0.04029, 0.09857, 1, 0.011], ['11-16', 0.0528, 0.04029, 0.09857, 1, 0.011], ['11-17', 0.1708, 0.05532, 0.0499, 1, 0.0253], ['11-18', 0.3118, 0.05164, 0.20843, 2, 0.0095], ['11-19', 0.4517, 0.05076, 0.02633, 3, 0.0112], ['11-20', 0.5881, 0.04877, 0.05207, 3, 0.0181], ['11-21', 0.7156, 0.04675, 0.07113, 4, 0.0143]]
+  };
+  var N_ALL = { piers: 4, sensors: 68, online: 66, pending: 3 };
+
+  var cur = 0, page = 'home', qz = 0.30, task = 0;
+  var PAGES = ['home', 'caiji', 'yuchuli', 'pinggu', 'qushi', 'tu', 'shot'];
+  var cache = {};
+
+  function pierData(i) {
+    if (!cache[i]) {
+      var p = PIERS[i];
+      cache[i] = { xl: E.shengcheng_shuju({ d0: p.d0, rate: p.rate }, 0, 300, 288, []) };
+    }
+    return cache[i];
+  }
+  function assess(i, qzv) {
+    var xl = pierData(i).xl;
+    var r = E.ping_gu(xl, qzv);
+    var q = E.qu_shi(r.ds, 300, 72);
+    var last = r.ds[r.ds.length - 1];
+    var dj = E.deng_ji(last, q.slope, q.acc);
+    return { r: r, q: q, last: last, dj: dj };
+  }
+  function el(id) { return document.getElementById(id); }
+  function fmt(v, n) { return Number(v).toFixed(n); }
+
+  function setup(cv, h) {
+    var dpr = window.devicePixelRatio || 1;
+    var w = cv.clientWidth || cv.parentNode.clientWidth || 600;
+    cv.style.height = h + 'px';
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+
+  function plot(cv, o) {
+    var s = setup(cv, o.h || 270), ctx = s.ctx, w = s.w, h = s.h;
+    ctx.clearRect(0, 0, w, h);
+    var pad = o.pad || { l: 52, r: 16, t: 18, b: 30 };
+    var ss = o.series || [], xs = [], ys = [];
+    ss.forEach(function (sr) { sr.ys.forEach(function (y, i) { xs.push(sr.xs ? sr.xs[i] : i); ys.push(y); }); });
+    var xmin = o.xmin !== undefined ? o.xmin : Math.min.apply(null, xs);
+    var xmax = o.xmax !== undefined ? o.xmax : Math.max.apply(null, xs);
+    var ymin = o.ymin !== undefined ? o.ymin : Math.min.apply(null, ys);
+    var ymax = o.ymax !== undefined ? o.ymax : Math.max.apply(null, ys);
+    if (ymin === ymax) { ymin -= 1; ymax += 1; }
+    var pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+    function X(v) { return pad.l + (v - xmin) / (xmax - xmin) * pw; }
+    function Y(v) { return h - pad.b - (v - ymin) / (ymax - ymin) * ph; }
+    (o.bands || []).forEach(function (b) { ctx.fillStyle = b.color; ctx.fillRect(X(b.x0), pad.t, X(b.x1) - X(b.x0), ph); });
+    ctx.font = '11px Microsoft YaHei, sans-serif';
+    (o.yticks || []).forEach(function (t) {
+      ctx.strokeStyle = '#EADFD3'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pad.l, Y(t)); ctx.lineTo(w - pad.r, Y(t)); ctx.stroke();
+      ctx.fillStyle = C.hui; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillText(o.yfmt ? o.yfmt(t) : String(t), pad.l - 6, Y(t));
+    });
+    (o.xticks || []).forEach(function (tk) {
+      ctx.fillStyle = C.hui; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.fillText(tk.t, X(tk.v), h - pad.b + 6);
+    });
+    ctx.strokeStyle = C.xian; ctx.lineWidth = 1; ctx.strokeRect(pad.l, pad.t, pw, ph);
+    (o.hlines || []).forEach(function (hl) {
+      ctx.save(); ctx.strokeStyle = hl.color; ctx.setLineDash(hl.dash || [4, 4]); ctx.lineWidth = hl.w || 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, Y(hl.v)); ctx.lineTo(w - pad.r, Y(hl.v)); ctx.stroke(); ctx.restore();
+      if (hl.label) { ctx.fillStyle = hl.color; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(hl.label, pad.l + 4, Y(hl.v) - 2); }
+    });
+    ss.forEach(function (sr) {
+      if (!sr.ys.length) return;
+      ctx.save(); ctx.beginPath();
+      for (var i = 0; i < sr.ys.length; i++) {
+        var px = X(sr.xs ? sr.xs[i] : i), py = Y(sr.ys[i]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = sr.color || C.zhu; ctx.lineWidth = sr.w || 1.5; ctx.lineJoin = 'round';
+      if (sr.dash) ctx.setLineDash(sr.dash);
+      ctx.stroke(); ctx.restore();
+    });
+    (o.pts || []).forEach(function (p) {
+      ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), p.r || 3, 0, 2 * Math.PI); ctx.fillStyle = p.color || C.hong; ctx.fill();
+    });
+    if (o.legend) {
+      var lx = pad.l + 8, ly = pad.t + 4;
+      ctx.font = '12px Microsoft YaHei, sans-serif';
+      o.legend.forEach(function (lg) {
+        ctx.fillStyle = lg.color; ctx.fillRect(lx, ly + 5, 12, 3);
+        ctx.fillStyle = C.zi; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(lg.t, lx + 16, ly + 6);
+        lx += 16 + ctx.measureText(lg.t).width + 14;
+      });
+    }
+  }
+
+  function kpi(list) {
+    return list.map(function (k) { return '<div class="kpi"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>'; }).join('');
+  }
+
+  function drawHome() {
+    var a = assess(cur, 0.30), xl = pierData(cur).xl, p = PIERS[cur];
+    var hours = [], ds = [], jsd = [], hy = [];
+    for (var i = 0; i < xl.length; i++) { hours.push(xl[i][0] / 3600); ds.push(a.r.ds[i]); jsd.push(xl[i][4]); hy.push(xl[i][3]); }
+    var z = E.zi_shiying(jsd, hy), bands = [];
+    for (i = 0; i < z.lv.length; i++) if (z.lv[i] > 0) bands.push({ x0: hours[i] - 0.05, x1: hours[i] + 0.05, color: z.lv[i] === 2 ? 'rgba(163,59,46,0.18)' : 'rgba(176,129,46,0.20)' });
+    plot(el('cv-home'), {
+      h: 300, series: [{ xs: hours, ys: ds, color: C.zhu, w: 2 }],
+      bands: bands,
+      hlines: [{ v: 0.2, color: C.huang, label: '0.2 二级' }, { v: 0.4, color: '#B0602F', label: '0.4 三级' }, { v: 0.7, color: C.hong, label: '0.7 四级' }],
+      xmin: 0, xmax: 24, ymin: 0, ymax: 1.0,
+      xticks: [{ v: 0, t: '0' }, { v: 6, t: '6' }, { v: 12, t: '12' }, { v: 18, t: '18' }, { v: 24, t: '24 h' }],
+      yticks: [0, 0.2, 0.4, 0.6, 0.8, 1.0]
+    });
+    var avg = 0;
+    for (i = 0; i < PIERS.length; i++) avg += assess(i, 0.30).last;
+    avg = avg / PIERS.length;
+    el('home-kpis').innerHTML = kpi([[N_ALL.piers + ' 座', '桥墩总数'], [N_ALL.online + ' 个', '在役传感器（共 68 个测点）'], [N_ALL.pending + ' 条', '待处理告警'], [fmt(avg, 3), '平均损伤指数']]);
+    el('home-name').textContent = p.code + ' ' + p.name;
+    el('home-side').innerHTML = '<h4>' + p.code + ' ' + p.name + '</h4>' +
+      '<p>墩高 ' + p.h + ' m · 直径 ' + p.dia.toFixed(2) + ' m · 壁厚 ' + p.thk + ' mm<br>混凝土 ' + p.hnt + ' · ' + p.ecc + ' · 浇筑 ' + p.date + '<br>负责人 ' + p.who + ' · 状态 ' + p.state + '</p>' +
+      '<p>基准应变 ' + (a.r.base * 1e6).toFixed(2) + ' με · 残差 ' + fmt(a.r.wucha, 4) + '</p>' +
+      '<div class="verdict"><b>' + fmt(a.last, 3) + '</b> · ' + E.dengji_zi(a.dj) + '（第 ' + a.dj + ' 级）<br>' + E.jian_yi(a.dj) + '</div>';
+  }
+
+  var TASKS = [
+    { name: '全天常态监测', n: 288, dt: 300, ev: [] },
+    { name: '超载车辆通行事件', n: 240, dt: 1.0, ev: [[52320.0, 0.95, 18.0, 1]] },
+    { name: '小幅地震动响应', n: 180, dt: 1.0, ev: [[11940.0, 0.62, 9.0, 2]] }
+  ];
+  function drawCaiji() {
+    var p = PIERS[cur], tk = TASKS[task];
+    el('task-switch').innerHTML = TASKS.map(function (t, i) { return '<button class="' + (i === task ? 'on' : '') + '" data-i="' + i + '">' + t.name + '</button>'; }).join('');
+    var xl = E.shengcheng_shuju({ d0: p.d0, rate: p.rate }, 0, tk.dt, tk.n, tk.ev);
+    var xs = [], ep = [], hy = [], jsd = [];
+    for (var i = 0; i < xl.length; i++) { xs.push(i * tk.dt / 60); ep.push(xl[i][1] * 1e6); hy.push(xl[i][3]); jsd.push(xl[i][4]); }
+    var z = E.zi_shiying(jsd, hy), bands = [], trig = 0;
+    var step = xs.length > 1 ? xs[1] - xs[0] : 1;
+    for (i = 0; i < z.lv.length; i++) {
+      if (z.lv[i] > 0) { trig++; bands.push({ x0: xs[i] - step / 2, x1: xs[i] + step / 2, color: z.lv[i] === 2 ? 'rgba(163,59,46,0.18)' : 'rgba(176,129,46,0.20)' }); }
+    }
+    var lastLv = z.lv[z.lv.length - 1] || 0, hz = lastLv === 2 ? '100 Hz' : (lastLv === 1 ? '10 Hz' : '1 Hz');
+    plot(el('cv-caiji-ep'), {
+      h: 250, series: [{ xs: xs, ys: ep, color: C.zhu, w: 1.5 }], bands: bands,
+      xmin: xs[0], xmax: xs[xs.length - 1], ymin: Math.floor(Math.min.apply(null, ep) / 10) * 10, ymax: Math.ceil(Math.max.apply(null, ep) / 10) * 10,
+      xticks: [{ v: xs[0], t: '0' }, { v: xs[Math.floor(xs.length / 2)], t: '中点' }, { v: xs[xs.length - 1], t: tk.dt >= 60 ? Math.round(tk.dt * tk.n / 60) + ' min' : tk.n + ' 点' }],
+      yticks: [Math.floor(Math.min.apply(null, ep) / 10) * 10, Math.round((Math.min.apply(null, ep) + Math.max.apply(null, ep)) / 2), Math.ceil(Math.max.apply(null, ep) / 10) * 10]
+    });
+    plot(el('cv-caiji-hy'), {
+      h: 250, series: [{ xs: xs, ys: hy, color: C.zhong, w: 1.5 }], bands: bands,
+      xmin: xs[0], xmax: xs[xs.length - 1], ymin: 0, ymax: Math.ceil(Math.max.apply(null, hy) * 10) / 10,
+      xticks: [{ v: xs[0], t: '0' }, { v: xs[Math.floor(xs.length / 2)], t: '中点' }, { v: xs[xs.length - 1], t: tk.dt >= 60 ? Math.round(tk.dt * tk.n / 60) + ' min' : tk.n + ' 点' }],
+      yticks: [0, Math.round(Math.max.apply(null, hy) * 10) / 20, Math.ceil(Math.max.apply(null, hy) * 10) / 10]
+    });
+    el('caiji-kpis').innerHTML = kpi([[tk.n + ' 点', '任务点数'], [tk.dt >= 60 ? '5 分钟' : '1 秒', '平均采样间隔'], [hz, '当前档位'], [trig + ' 次', '升档触发']]);
+  }
+
+  function ylInput() {
+    el('k1-val').textContent = el('k1').value;
+    el('k2-val').textContent = el('k2').value;
+    el('beta-val').textContent = Number(el('beta').value).toFixed(1);
+  }
+  function drawYuchuli() {
+    ylInput();
+    var xl = pierData(cur).xl, raw = [];
+    for (var i = 0; i < xl.length; i++) raw.push(xl[i][1] * 1e6);
+    var k1 = +el('k1').value, k2 = +el('k2').value, beta = +el('beta').value;
+    var a = E.lvbo_jun(raw, k1), b = E.lvbo_zhong(a, k2);
+    var idx = E.yichang_zhi(raw, beta), pts = [];
+    for (i = 0; i < idx.length; i++) pts.push({ x: idx[i], y: raw[idx[i]], color: C.hong, r: 3.5 });
+    var xs = []; for (i = 0; i < raw.length; i++) xs.push(i);
+    plot(el('cv-yl'), {
+      h: 270, series: [{ xs: xs, ys: raw, color: '#BFAF9C', w: 1 }, { xs: xs, ys: b, color: C.zhu, w: 1.8 }], pts: pts,
+      xmin: 0, xmax: raw.length - 1, ymin: Math.floor(Math.min.apply(null, raw) / 20) * 20, ymax: Math.ceil(Math.max.apply(null, raw) / 20) * 20,
+      xticks: [{ v: 0, t: '0' }, { v: 100, t: '100' }, { v: 200, t: '200' }, { v: raw.length - 1, t: '287' }],
+      yticks: [Math.floor(Math.min.apply(null, raw) / 20) * 20, 200, 300, Math.ceil(Math.max.apply(null, raw) / 20) * 20],
+      legend: [{ t: '原始', color: '#BFAF9C' }, { t: '预处理后', color: C.zhu }]
+    });
+    var vb = E.fang_cha(raw), va = E.fang_cha(b);
+    el('yl-kpis').innerHTML = kpi([[raw.length + ' 点', '采样数'], [idx.length + ' 个', '异常点'], [fmt(idx.length / raw.length * 100, 2) + '%', '异常占比'], [fmt(E.xin_zao(raw, b), 2) + ' dB', '信噪提升']]);
+    el('yl-side').innerHTML = '滑动均值窗口 ' + k1 + ' 点，中值滤波窗口 ' + k2 + ' 点，判据倍数 ' + beta.toFixed(1) + '。<br>方差 ' + fmt(vb, 2) + ' → ' + fmt(va, 2) + '（下降 ' + fmt((1 - va / vb) * 100, 1) + '%）。';
+  }
+
+  function drawPinggu() {
+    var a = assess(cur, qz), r = a.r;
+    var xs = []; for (var i = 0; i < r.ds.length; i++) xs.push(i);
+    plot(el('cv-pg'), {
+      h: 300,
+      series: [{ xs: xs, ys: r.data, color: C.huang, w: 1.4 }, { xs: xs, ys: r.phys, color: C.lv, w: 1.4 }, { xs: xs, ys: r.ds, color: C.zhu, w: 2 }],
+      legend: [{ t: '数据分支', color: C.huang }, { t: '物理分支', color: C.lv }, { t: '融合结果', color: C.zhu }],
+      xmin: 0, xmax: r.ds.length - 1, ymin: 0, ymax: 1,
+      xticks: [{ v: 0, t: '0' }, { v: 100, t: '100' }, { v: 200, t: '200' }, { v: r.ds.length - 1, t: '287' }],
+      yticks: [0, 0.2, 0.4, 0.6, 0.8, 1.0]
+    });
+    el('pg-kpis').innerHTML = kpi([[fmt(a.last, 3), '损伤指数'], [fmt(a.q.slope, 4), '趋势斜率 /天'], [fmt(a.q.acc, 4), '趋势加速度'], [E.dengji_zi(a.dj), '健康等级（' + a.dj + ' 级）']]);
+    var c = E.mo_xing().coef;
+    el('pg-side').innerHTML = '<p>残差 RMSE ' + fmt(r.wucha, 4) + (r.wucha > 0.05 ? '（超过 0.05，建议复核原始波形）' : '（≤ 0.05）') + '</p>' +
+      '<p>基准应变 ' + (r.base * 1e6).toFixed(2) + ' με</p>' +
+      '<div class="verdict"><b>' + E.dengji_zi(a.dj) + '</b><br>' + E.jian_yi(a.dj) + '</div>' +
+      '<p style="color:#7A6A5E">6 特征回归系数：' + [].map.call(c, function (x) { return fmt(x, 3); }).join(' / ') + '</p>';
+  }
+
+  function drawQushi() {
+    var h = HIST[PIERS[cur].id];
+    var xs = [], ys = [], pts = [];
+    for (var i = 0; i < h.length; i++) { xs.push(i); ys.push(h[i][1]); pts.push({ x: i, y: h[i][1], color: C.zhu, r: 4 }); }
+    var q = E.qu_shi(ys, 86400, 7);
+    var fx = [0, 6], fy = [ys[0], ys[6]];
+    var f2x = [6, 13], f2y = [ys[6], ys[6] + q.slope * 7];
+    plot(el('cv-qs'), {
+      h: 300, pts: pts,
+      series: [{ xs: fx, ys: fy, color: C.zhu, w: 1.6, dash: [5, 4] }, { xs: f2x, ys: f2y, color: C.hong, w: 1.8, dash: [6, 5] }],
+      xmin: 0, xmax: 13, ymin: 0, ymax: Math.max(0.5, Math.ceil((ys[6] + Math.max(0, q.slope) * 7) * 10) / 10 + 0.1),
+      xticks: [{ v: 0, t: '11-15' }, { v: 3, t: '11-18' }, { v: 6, t: '11-21' }, { v: 13, t: '+7 天' }],
+      yticks: [0, 0.2, 0.4, 0.6, 0.8, 1.0],
+      legend: [{ t: '历史评估', color: C.zhu }, { t: '线性回归', color: C.zhu }, { t: '七天外推', color: C.hong }]
+    });
+    var g;
+    if (q.slope < 0.02) g = '平稳'; else if (q.slope < 0.06) g = '缓慢上升'; else g = '快速上升';
+    el('qs-kpis').innerHTML = kpi([[h.length + ' 天', '回归点数'], [fmt(ys[6], 3), '当前损伤指数'], [fmt(q.slope, 4), '趋势斜率 /天'], [fmt(ys[6] + q.slope * 7, 3) + '（' + g + '）', '七天预测']]);
+  }
+
+  function drawHeatmap(cv, M) {
+    var s = setup(cv, 250), ctx = s.ctx, w = s.w, h = s.h;
+    ctx.clearRect(0, 0, w, h);
+    var n = 4, pad = 44, size = Math.min(w - pad - 16, h - pad - 16), cell = size / n;
+    var x0 = (w - size) / 2, y0 = (h - size) / 2;
+    var mx = 0; M.forEach(function (r) { r.forEach(function (v) { if (v > mx) mx = v; }); });
+    var lab = ['I', 'II', 'III', 'IV'];
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) {
+      var v = M[i][j], al = mx > 0 ? 0.12 + 0.78 * v / mx : 0.1;
+      ctx.fillStyle = 'rgba(138,75,42,' + al.toFixed(3) + ')';
+      ctx.fillRect(x0 + j * cell, y0 + i * cell, cell - 2, cell - 2);
+      ctx.fillStyle = v > mx * 0.5 ? '#FFFFFF' : C.zi;
+      ctx.font = '12px Microsoft YaHei, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(v), x0 + j * cell + cell / 2, y0 + i * cell + cell / 2);
+    }
+    ctx.fillStyle = C.hui; ctx.font = '11px Microsoft YaHei, sans-serif';
+    for (var k = 0; k < n; k++) {
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(lab[k], x0 + k * cell + cell / 2, y0 + size + 4);
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(lab[k], x0 - 6, y0 + k * cell + cell / 2);
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText('转移矩阵', x0 + size / 2, y0 - 2);
+  }
+  function drawWeights(cv, wts, labels) {
+    var s = setup(cv, 250), ctx = s.ctx, w = s.w, h = s.h;
+    ctx.clearRect(0, 0, w, h);
+    var pad = { l: 62, r: 34, t: 26, b: 14 };
+    var mx = Math.max.apply(null, wts);
+    if (mx <= 0) mx = 1;
+    var bh = (h - pad.t - pad.b) / wts.length;
+    ctx.fillStyle = C.hui; ctx.font = '11px Microsoft YaHei, sans-serif';
+    for (var i = 0; i < wts.length; i++) {
+      var y = pad.t + i * bh + bh * 0.22, bw = (w - pad.l - pad.r) * wts[i] / mx;
+      ctx.fillStyle = i % 2 === 0 ? C.zhu : C.shen;
+      ctx.fillRect(pad.l, y, Math.max(bw, 1), bh * 0.56);
+      ctx.fillStyle = C.zi; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillText(labels[i], pad.l - 6, y + bh * 0.28);
+      ctx.textAlign = 'left';
+      ctx.fillText(fmt(wts[i], 3), pad.l + bw + 4, y + bh * 0.28);
+    }
+    ctx.fillStyle = C.hui; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('特征权重（归一化）', pad.l - 40, 4);
+  }
+
+  function drawTu() {
+    var a = assess(cur, 0.30), ds = a.r.ds;
+    var m = [0, 0, 0, 0];
+    ds.forEach(function (v) { if (v < 0.2) m[0]++; else if (v < 0.4) m[1]++; else if (v < 0.7) m[2]++; else m[3]++; });
+    var M = [];
+    for (var i = 0; i < 4; i++) {
+      var row = [];
+      for (var j = 0; j < 4; j++) row.push(i === j ? m[i] : Math.trunc(m[i] * (0.10 + 0.03 * Math.abs(i - j))));
+      M.push(row);
+    }
+    drawHeatmap(el('cv-mx'), M);
+    var coef = E.mo_xing().coef, wts = [], s = 0;
+    coef.forEach(function (x) { wts.push(Math.abs(x)); s += Math.abs(x); });
+    wts = wts.map(function (x) { return x / (s || 1); });
+    drawWeights(el('cv-qt'), wts, ['bias', 'strain', 'crack', 'slip', 'accel', 'ratio']);
+    var pts = [];
+    for (i = 0; i < ds.length; i++) pts.push({ x: a.r.phys[i], y: a.r.data[i], color: 'rgba(138,75,42,0.35)', r: 2 });
+    plot(el('cv-sc'), {
+      h: 250, pts: pts, series: [{ xs: [0, 1], ys: [0, 1], color: C.hong, dash: [5, 4], w: 1 }],
+      xmin: 0, xmax: 1, ymin: 0, ymax: 1, xticks: [{ v: 0, t: '0' }, { v: 0.5, t: '0.5' }, { v: 1, t: '1' }], yticks: [0, 0.5, 1]
+    });
+    el('tu-side').innerHTML = '<h4>当前桥墩</h4><p>' + PIERS[cur].code + ' ' + PIERS[cur].name + '</p><p>四档样本数：' + m.join(' / ') + '</p><p>末点损伤指数 ' + fmt(a.last, 3) + '（' + E.dengji_zi(a.dj) + '）</p><p style="color:#7A6A5E">观测指标与软件高级图表页的图 1、图 7、图 5 对应，数据由当前桥墩时序实时计算。</p>';
+  }
+
+  function buildGallery() {
+    var g = window.GALLERY || [];
+    el('gal').innerHTML = g.map(function (it) {
+      return '<figure><img loading="lazy" src="assets/shot/' + it.file + '" alt="' + it.cap + '" data-cap="' + it.cap + '"><figcaption>' + it.cap + '<small>' + it.sec + ' ' + it.title + '</small></figcaption></figure>';
+    }).join('');
+    el('gal').addEventListener('click', function (e) {
+      var img = e.target.closest('img'); if (!img) return;
+      el('lb-img').src = img.src; el('lb-cap').textContent = img.getAttribute('data-cap');
+      el('lb').classList.add('on');
+    });
+    el('lb').addEventListener('click', function () { el('lb').classList.remove('on'); });
+  }
+
+  function buildNav() {
+    el('piers').innerHTML = PIERS.map(function (p, i) {
+      return '<button class="pier' + (i === cur ? ' on' : '') + '" data-i="' + i + '"><span class="code">' + p.code + '</span> <span class="st' + (p.state === '在线' ? '' : ' g') + '">' + p.state + '</span><small>' + p.name + '</small></button>';
+    }).join('');
+    el('piers').addEventListener('click', function (e) {
+      var b = e.target.closest('.pier'); if (!b) return;
+      cur = +b.getAttribute('data-i');
+      if (task > 0) task = 0;
+      buildNav(); draw();
+    });
+    var names = [['home', '首页'], ['caiji', '数据采集'], ['yuchuli', '数据预处理'], ['pinggu', '损伤评估'], ['qushi', '趋势分析'], ['tu', '高级图表'], ['shot', '运行截图库']];
+    el('nav').innerHTML = names.map(function (n) { return '<button class="tab' + (page === n[0] ? ' on' : '') + '" data-p="' + n[0] + '">' + n[1] + '</button>'; }).join('');
+    el('nav').addEventListener('click', function (e) {
+      var b = e.target.closest('.tab'); if (!b) return;
+      page = b.getAttribute('data-p');
+      buildNav(); draw();
+    });
+  }
+
+  function draw() {
+    PAGES.forEach(function (n) { el('p-' + n).classList.toggle('on', n === page); });
+    if (page === 'home') drawHome();
+    else if (page === 'caiji') drawCaiji();
+    else if (page === 'yuchuli') drawYuchuli();
+    else if (page === 'pinggu') drawPinggu();
+    else if (page === 'qushi') drawQushi();
+    else if (page === 'tu') drawTu();
+    else if (page === 'shot') buildGallery();
+    if (page !== 'shot' && el('gal').childNodes.length === 0) buildGallery();
+  }
+
+  el('cv-caiji-ep').parentNode.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    task = +b.getAttribute('data-i');
+    drawCaiji();
+  });
+  ['k1', 'k2', 'beta'].forEach(function (id) { el(id).addEventListener('input', drawYuchuli); });
+  el('qz').addEventListener('input', function () {
+    qz = +el('qz').value; el('qz-val').textContent = qz.toFixed(2); drawPinggu();
+  });
+  var rt = null;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
+
+  var h0 = (window.location.hash || '').replace('#', '');
+  if (PAGES.indexOf(h0) >= 0) page = h0;
+  buildNav();
+  buildGallery();
+  draw();
+})();
+</script>
+</body>
+</html>

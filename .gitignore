@@ -1,0 +1,5 @@
+# 系统与临时文件
+Thumbs.db
+Desktop.ini
+*.log
+.DS_Store
