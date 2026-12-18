@@ -85,7 +85,7 @@
   <div class="wrap">
     <p class="sec-eyebrow">在线交互演示</p>
     <h2>在浏览器里直接操作这套系统</h2>
-    <p class="lead">本页不是图片：四通道信号生成、损伤指数评估、趋势回归、分级判据与状态转移矩阵都由浏览器实时计算，算法与软件源码 suanfa.py 逐行对应，数值与软件计算结果一致。左侧切换桥墩、右侧拖动参数，曲线与结论会立即变化。</p>
+    <p class="lead">本页在浏览器内运行与软件相同的计算模型，包括四通道信号生成、损伤指数评估、趋势回归、分级判据与状态转移矩阵，计算参数取自软件源码 suanfa.py。左侧切换桥墩、右侧调整参数后，曲线与数值随之更新。</p>
   </div>
 </section>
 
@@ -94,7 +94,7 @@
     <div class="app">
       <div class="app-top">
         <span class="app-title">钢管ECC混凝土桥墩界面哨兵健康监测系统 软件 V1.0</span>
-        <span class="app-sub">在线交互演示 · 数据取自软件演示库</span>
+        <span class="app-sub">在线演示 · 数据取自软件演示库</span>
       </div>
       <div class="app-body">
         <aside class="side">
@@ -102,7 +102,7 @@
           <div id="piers"></div>
           <p class="side-h">页面</p>
           <div id="nav"></div>
-          <div class="side-foot">算法层与软件同源<br>页面在浏览器内实时计算</div>
+          <div class="side-foot">算法取自软件源码<br>数值在浏览器内计算</div>
         </aside>
         <div class="main">
 
@@ -201,8 +201,8 @@
 <section class="sec alt">
   <div class="wrap">
     <p class="sec-eyebrow">说明</p>
-    <h2>与软件一致的算法，不是示意</h2>
-    <p class="lead">演示页中的荷载模型、四通道信号、岭回归系数（6 个权重由 180 组样本现场求解）、物理分支二分反演、趋势回归与分级判据，均从软件源码 <code>suanfa.py</code> 逐行移植为 JavaScript（<code>assets/engine.js</code>）。初始数据为演示库中四座桥墩的真实参数：QD-01 的末点损伤指数 0.1348、QD-04 的 0.7156，与软件计算结果逐位一致。</p>
+    <h2>计算模型与软件一致</h2>
+    <p class="lead">本页使用软件源码 <code>suanfa.py</code> 对应的计算模型（<code>assets/engine.js</code>）：荷载模型、四通道信号、岭回归系数（6 个权重由 180 组样本求解）、物理分支二分反演、趋势回归与分级判据。初始数据取自演示库中四座桥墩的参数：QD-01 的末点损伤指数 0.1348、QD-04 的 0.7156，与软件计算结果一致。</p>
     <p style="margin-top:12px"><a href="index.html#xiazai">下载完整安装包（源码 + 设计图）</a> · <a href="https://github.com/peiyucong89-eng/pier-health-monitor">源码仓库</a> · <a href="index.html#jietu">返回首页</a></p>
   </div>
 </section>
@@ -518,7 +518,7 @@
       h: 250, pts: pts, series: [{ xs: [0, 1], ys: [0, 1], color: C.hong, dash: [5, 4], w: 1 }],
       xmin: 0, xmax: 1, ymin: 0, ymax: 1, xticks: [{ v: 0, t: '0' }, { v: 0.5, t: '0.5' }, { v: 1, t: '1' }], yticks: [0, 0.5, 1]
     });
-    el('tu-side').innerHTML = '<h4>当前桥墩</h4><p>' + PIERS[cur].code + ' ' + PIERS[cur].name + '</p><p>四档样本数：' + m.join(' / ') + '</p><p>末点损伤指数 ' + fmt(a.last, 3) + '（' + E.dengji_zi(a.dj) + '）</p><p style="color:#7A6A5E">观测指标与软件高级图表页的图 1、图 7、图 5 对应，数据由当前桥墩时序实时计算。</p>';
+    el('tu-side').innerHTML = '<h4>当前桥墩</h4><p>' + PIERS[cur].code + ' ' + PIERS[cur].name + '</p><p>四档样本数：' + m.join(' / ') + '</p><p>末点损伤指数 ' + fmt(a.last, 3) + '（' + E.dengji_zi(a.dj) + '）</p><p style="color:#7A6A5E">观测指标对应软件高级图表页的图 1、图 7、图 5，数据由当前桥墩时序计算。</p>';
   }
 
   function buildGallery() {
